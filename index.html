@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4LM1 – Unit 2 – Sports, eSports and Gaming</title>
+<style>
+:root{--c:#5b3cc4;--bg:#f4f6fb;--ink:#1d2433;--ok:#1b8a4b;--ko:#c0392b;--mut:#6b7385}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--c);color:#fff;padding:20px 16px;text-align:center}
+header h1{margin:0;font-size:1.4rem}
+header p{margin:4px 0 0;opacity:.92;font-size:.95rem}
+main{max-width:820px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.09)}
+h2{margin:.2em 0 .5em;font-size:1.2rem}
+h3{margin:.2em 0 .4em;font-size:1.05rem}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--c);color:#fff}
+button.sec{background:#e6e9f2;color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.big{flex:1 1 220px;padding:18px;font-size:1.1rem}
+.mod{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid #eef0f6}
+.mod:last-child{border-bottom:0}
+.mod input{margin-top:5px;transform:scale(1.25)}
+.mut{color:var(--mut);font-size:.9rem}
+.lvl{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid #dfe3ee;margin:6px 0}
+.lvl.done{border-color:var(--ok)}
+.theory{white-space:pre-wrap;background:#fff8e6;border-left:4px solid #f0b429;padding:12px;border-radius:8px}
+.bar{height:8px;background:#e6e9f2;border-radius:6px;overflow:hidden;margin-bottom:10px}
+.bar>i{display:block;height:100%;background:var(--c)}
+.q{font-size:1.15rem;margin:10px 0}
+.lab{color:var(--mut);font-size:.9rem;margin-bottom:2px}
+.hint{background:#eef2ff;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:.95rem}
+input[type=text]{font:inherit;padding:6px 8px;border:2px solid #cdd3e3;border-radius:8px;min-width:110px;max-width:100%}
+input[type=text].wide{width:100%;margin-top:8px}
+input.ok{border-color:var(--ok);background:#eafaf1}
+input.ko{border-color:var(--ko);background:#fdecea}
+.opt{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid #cdd3e3;margin:6px 0}
+.opt.ok{border-color:var(--ok);background:#eafaf1}
+.opt.ko{border-color:var(--ko);background:#fdecea}
+.fb{margin-top:10px;padding:10px;border-radius:8px}
+.fb.ok{background:#eafaf1;color:#14693a}
+.fb.ko{background:#fdecea;color:#8e2a20}
+.badge{display:inline-block;background:#e6e9f2;border-radius:6px;padding:1px 6px;font-size:.85rem;margin:0 4px}
+.story{line-height:2.2}
+.score{font-size:2.2rem;font-weight:700;text-align:center;margin:8px 0}
+ul.err{padding-left:18px}
+.pass{color:var(--ok)}.fail{color:var(--ko)}
+select{font:inherit;padding:6px;border-radius:8px}
+details{margin-top:6px}
+</style>
+</head>
+<body>
+<header><h1>4LM1 – Unit 2 – Sports, eSports and Gaming</h1><p>Révision : vocabulaire et conjugaison</p></header>
+<main id="app"></main>
+<script>
+"use strict";
+const DATA={"modules": [{"id": "A1", "title": "GAMING, SCHOOL AND MENTAL HEALTH (Linguahouse)", "vocab": [["Games console", "une console de jeux"], ["Mental health", "la santé mentale"], ["Anxiety", "l'anxiété / l'angoisse"], ["Multiple", "multiple / plusieurs"], ["Multiplayer", "multijoueur"], ["Single-player", "solo / à un seul joueur"], ["Put away", "ranger / mettre de côté"], ["Cut down (on)", "réduire (sa consommation de) / diminuer"], ["Frequency", "la fréquence"], ["Potential", "le potentiel"], ["Gamer", "un joueur (de jeux vidéo)"]], "gaps": [["Which ___ is better: the PlayStation or the Xbox?", ["games console"]], ["I feel a lot of ___ before an exam: I'm very nervous.", ["anxiety"]], ["Teenagers should be able to talk about their ___ and emotions.", ["mental health"]], ["Driving too fast can cause ___ accidents.", ["multiple"]], ["Playing in ___ mode with friends is more fun than playing against the computer.", ["multiplayer"]], ["You should ___ your things after you use them.", ["put away"]], ["If you want better marks, you should ___ gaming time.", ["cut down on"]], ["The ___ of buses here is low: only one every hour.", ["frequency"]], ["This young player has a lot of ___: he could become a champion.", ["potential"]], ["A ___ is a person who plays computer games.", ["gamer"]]], "sorts": [], "table": [], "wf": [["health", "healthy", "healthily"], ["anxiety", "anxious", "anxiously"], ["frequency", "frequent", "frequently"], ["potential", "potential", "potentially"]], "prep": [["People are playing multiplayer games ___ increasing frequency. (in / at / with)", "with"], ["My parents get very anxious ___ the amount of time I spend on my games console. (about / of / with)", "about"], ["The video game industry has the potential ___ growth. (to / for / with)", "for"]], "match": [], "defs": [], "rule": [], "bank": null}, {"id": "A2", "title": "COMPUTER GAMING: WHAT'S REAL AND WHAT'S NOT? (British Council)", "vocab": [["Significantly", "de manière significative / nettement"], ["Release (v)", "sortir / mettre en vente"], ["Immerse (oneself)", "s'immerger / se plonger"], ["Colloquial language", "le langage familier"], ["Pull a trigger", "appuyer sur la gâchette"], ["Link (n)", "un lien"], ["Aggressive", "agressif"], ["Rating", "une classification / une cote d'âge"], ["Monitor (v)", "surveiller / contrôler"], ["Depict", "représenter / dépeindre"], ["Lifelike", "réaliste / très proche de la réalité"], ["Shooter game", "un jeu de tir"]], "gaps": [["Video games have developed ___ since the first arcade game in 1972.", ["significantly"]], ["The new game will be ___ in March.", ["released"]], ["Parents want to ___ the games their children play.", ["monitor"]], ["Players can ___ themselves in a lifelike world.", ["immerse"]], ["Characters speak like real people and use ___ language.", ["colloquial"]], ["This game has a ___ of 18 because it is very violent.", ["rating"]], ["Some people see a ___ between violent games and aggressive behaviour.", ["link"]], ["In shooter games, the player has to pull a ___.", ["trigger"]], ["The film ___ the life of a famous gamer.", ["depicts"]], ["He gets angry very quickly: he's an ___ player.", ["aggressive"]], ["The graphics are so real and ___ that it feels like a film.", ["lifelike"]]], "sorts": [], "table": [], "wf": [], "prep": [], "match": [], "defs": [], "rule": [], "bank": null}, {"id": "A3", "title": "COMPOUND NOUNS AND ADJECTIVES", "vocab": [["Bowling alley", "une piste de bowling"], ["Golf course", "un terrain de golf"], ["Athletics track", "une piste d'athlétisme"], ["Ice rink", "une patinoire"], ["Tennis court", "un court de tennis"], ["Boxing ring", "un ring de boxe"], ["Basketball court", "un terrain de basket"], ["Dance studio", "un studio de danse"], ["Climbing wall", "un mur d'escalade"], ["Football pitch", "un terrain de football"], ["Weights room", "une salle de musculation"], ["Swimming pool", "une piscine"], ["Mountain range", "une chaîne de montagnes"], ["Floodlights", "des projecteurs (de stade)"], ["Main road", "une route principale"], ["Seashore", "le bord de mer"], ["Tennis player", "un joueur de tennis"], ["Safety net", "un filet de sécurité"], ["Tower block", "une tour (immeuble)"], ["Full-sized", "de taille réelle"], ["Open-air", "en plein air"], ["Air-conditioned", "climatisé"], ["Well-equipped", "bien équipé"], ["25-metre", "de 25 mètres"], ["Sound-proof", "insonorisé"], ["Three-headed", "à trois têtes"], ["Man-eating", "mangeur d'hommes"], ["Million-dollar", "d'un million de dollars"], ["Five-storey", "de cinq étages"], ["Well-prepared", "bien préparé"], ["Single-player", "à un seul joueur"], ["Real-time", "en temps réel"]], "gaps": [["Federer practises on a ___.", ["tennis court"]], ["Boxers fight in a ___.", ["boxing ring"]], ["Skaters go to the ___ in winter.", ["ice rink"]], ["Runners train on the ___.", ["athletics track"]], ["Footballers play on a ___.", ["football pitch"]], ["You can learn to climb at the ___.", ["climbing wall"]], ["We play with the pins at the ___.", ["bowling alley"]], ["You do your fitness exercises in the ___.", ["weights room"]], ["It's a ___ pool: there is no roof.", ["open-air"]], ["The gym has a ___ weights room: there are lots of machines.", ["well-equipped"]], ["They record podcasts in a ___ room so that no noise comes in.", ["sound-proof"]], ["It's too hot in here. I need an ___ room.", ["air-conditioned"]], ["She climbed the ___ wall in less than a minute.", ["25-metre"]], ["They live in a ___ house. (a house with five floors)", ["five-storey"]]], "sorts": [], "table": [], "wf": [], "prep": [], "match": [["mountain", "range"], ["flood", "lights"], ["main", "road"], ["sea", "shore"], ["tennis", "player"], ["safety", "net"], ["tower", "block"]], "defs": [], "rule": ["Les noms composés s'écrivent en deux mots (swimming pool), parfois en un mot", "(whiteboard) ou avec un trait d'union (make-up). L'accent est souvent sur le", "premier mot. Dans un adjectif composé avec un nombre, on utilise un trait", "d'union et le nom reste au singulier : a five-storey house (pas \"five-storeys\"),", "a 25-metre wall (pas \"25-metres\")."], "bank": null}, {"id": "A4", "title": "SPORTS, EQUIPMENT AND PLACES", "vocab": [["Ice-skating", "le patinage"], ["Motor racing", "la course automobile"], ["Boxing", "la boxe"], ["Skiing", "le ski"], ["Baseball", "le baseball"], ["Golf", "le golf"], ["Swimming", "la natation"]], "gaps": [], "sorts": [], "table": [["football (UK) / soccer (US)", "ball", "pitch / field"], ["tennis", "racket", "court"], ["golf", "club", "course"], ["swimming", "cap, goggles", "pool"], ["boxing", "gloves", "ring"], ["motor racing", "racing car", "track"], ["basketball", "ball", "court"], ["ice-skating", "skates", "rink"], ["baseball", "bat", "field"], ["skiing", "skis", "piste"]], "wf": [], "prep": [], "match": [], "defs": [], "rule": [], "bank": null}, {"id": "A5", "title": "PEOPLE IN SPORT", "vocab": [["Referee", "un arbitre"], ["Coach", "un entraîneur"], ["Manager", "un manager / un directeur sportif"], ["Captain", "un capitaine"], ["Spectator", "un spectateur"], ["Opponent", "un adversaire"], ["Competitor", "un concurrent / un compétiteur"]], "gaps": [["The ___ blew the whistle at the end of the match.", ["referee"]], ["The team won in front of 40,000 ___.", ["spectators"]], ["She beat all her ___ and won the tournament.", ["opponents"]], ["The ___ trains the players three times a week.", ["coach"]], ["The ___ decided to buy a new player for the club.", ["manager"]], ["Everybody was surprised when the coach chose Ted as team ___.", ["captain"]], ["Over 2,000 ___ took part in the New York City Marathon.", ["competitors"]]], "sorts": [], "table": [], "wf": [], "prep": [], "match": [], "defs": [["Referee", "controls a sports match and makes decisions"], ["Coach", "trains a team (fitness and skills)"], ["Manager", "organizes a team and decides on tactics"], ["Captain", "leads the team on the field or pitch"], ["Spectator", "watches a sports event"], ["Opponent", "plays against another person or team"], ["Competitor", "competes against other people in a race or competition"]], "rule": [], "bank": null}, {"id": "A6", "title": "MIKE THE SKYDIVER", "vocab": [["Nine-to-five", "de neuf heures à cinq heures (journée de travail classique)"], ["Skydiving", "le parachutisme (saut en chute libre)"], ["Ad (advertisement)", "une pub / une annonce"], ["Injury", "une blessure"], ["Mad", "fou / dingue"], ["Runway", "une piste (de décollage et d'atterrissage)"], ["Cloudless", "sans nuages"], ["Take someone's breath away", "couper le souffle à quelqu'un"], ["Free-fall", "tomber en chute libre"], ["Be hooked (on)", "être accro (à)"], ["Be addicted (to)", "être dépendant (de)"], ["Matter", "avoir de l'importance / compter"], ["Collide (with)", "entrer en collision (avec)"], ["Elbow", "le coude"], ["Jaw", "la mâchoire"], ["Parachute", "un parachute"], ["Pull the cord", "tirer sur la corde"], ["Disaster", "un désastre / une catastrophe"]], "gaps": [["Mike had a typical ___ day: he left home at 8 and finished at 5.", ["nine-to-five"]], ["He saw an ___ on TV: \"Try skydiving!\"", ["ad"]], ["He wondered if he was completely ___ to jump out of a plane.", ["mad"]], ["There wasn't one cloud: it was a ___ sky.", ["cloudless"]], ["The small plane took off from the ___.", ["runway"]], ["The view took his ___ away.", ["breath"]], ["He didn't open the parachute immediately: he ___ for a few seconds.", ["free-fell"]], ["At 5,500 feet he pulled the ___ and the parachute opened.", ["cord"]], ["From the first jump, he was ___ on skydiving.", ["hooked"]], ["Nothing else ___ to him: skydiving was his reason for living.", ["mattered"]], ["Another skydiver ___ with his parachute.", ["collided"]], ["He fell on his arm and hurt his ___.", ["elbow"]], ["He broke his nose and his ___.", ["jaw"]], ["After the accident, he had a serious ___ to his leg.", ["injury"]], ["On his 1,040th jump, a ___ struck.", ["disaster"]]], "sorts": [], "table": [], "wf": [], "prep": [], "match": [], "defs": [], "rule": [], "bank": null}], "levels": [{"n": 1, "title": "TO BE ET TO HAVE AU PASSÉ (was / were / had)", "theory": ["To be au passé : I / he / she / it WAS ; you / we / they WERE.", "  Négatif : wasn't / weren't. Question : Was he ...? Were you ...?", "To have au passé : HAD pour toutes les personnes.", "  Négatif et question : didn't have / Did you have ... ? (avec did + have)."], "items": [{"id": "U2-L1-01", "type": "gap", "prompt": "Yesterday I ___ (be) at the sports centre.", "answers": [["was"]], "why": "I = was"}, {"id": "U2-L1-02", "type": "gap", "prompt": "We ___ (be) very tired after the match.", "answers": [["were"]], "why": "we = were"}, {"id": "U2-L1-03", "type": "gap", "prompt": "The stadium ___ (not/be) full last night.", "answers": [["wasn't", "was not"]], "why": "the stadium = it : wasn't"}, {"id": "U2-L1-04", "type": "gap", "prompt": "___ you at the tournament last Saturday?", "answers": [["Were"]], "why": "question avec you : Were"}, {"id": "U2-L1-05", "type": "gap", "prompt": "She ___ (have) a new console for her birthday.", "answers": [["had"]], "why": "have au passé : had"}, {"id": "U2-L1-06", "type": "gap", "prompt": "They ___ (not/have) time to play.", "answers": [["didn't have", "did not have"]], "why": "négatif de have : didn't have"}, {"id": "U2-L1-07", "type": "gap", "prompt": "___ you have a good time at the gaming event?", "answers": [["Did"]], "why": "question avec have : did + have"}, {"id": "U2-L1-08", "type": "gap", "prompt": "Where ___ he yesterday afternoon?", "answers": [["was"]], "why": "he = was"}, {"id": "U2-L1-09", "type": "gap", "prompt": "I ___ (have) breakfast at 7 yesterday.", "answers": [["had"]], "why": "had pour toutes les personnes"}, {"id": "U2-L1-10", "type": "gap", "prompt": "There ___ (be) two goals in the first half.", "answers": [["were"]], "why": "pluriel : were"}], "stories": []}, {"n": 2, "title": "USED TO", "theory": ["used to + infinitif : une habitude ou un état dans le passé qui n'existe plus.", "  I used to live in Essex, but now I live in Arlon.", "Négatif : didn't use to + infinitif (pas de \"d\" à use !). Question : Did you use to ...?", "Erreurs à éviter : I'm used to live (faux) ; I use to live (faux) ; She didn't used to (faux)."], "items": [{"id": "U2-L2-01", "type": "gap", "prompt": "When I was younger, I ___ (play) outside every day.", "answers": [["used to play"]], "why": "habitude passée : used to + infinitif"}, {"id": "U2-L2-02", "type": "gap", "prompt": "He ___ (not/like) video games, but now he loves them.", "answers": [["didn't use to like", "did not use to like"]], "why": "négatif : didn't use to (sans d)"}, {"id": "U2-L2-03", "type": "gap", "prompt": "My grandparents ___ (live) in a small village.", "answers": [["used to live"]], "why": "état passé : used to + infinitif"}, {"id": "U2-L2-04", "type": "write", "prompt": "Écris la question : you / use to / play / football / at school", "answers": [["Did you use to play football at school?"]], "why": "Did + sujet + use to + infinitif"}, {"id": "U2-L2-05", "type": "choice", "prompt": "I ___ play tennis when I was ten. (use to / used to)", "answers": [["used to"]], "why": "affirmatif : used to"}, {"id": "U2-L2-06", "type": "choice", "prompt": "She didn't ___ eat meat. (used to / use to)", "answers": [["use to"]], "why": "après didn't : use to (sans d)"}, {"id": "U2-L2-07", "type": "gap", "prompt": "Mike ___ (work) nine to five, but now he jumps out of planes.", "answers": [["used to work"]], "why": "contraste passé / présent : used to"}, {"id": "U2-L2-08", "type": "gap", "prompt": "We ___ (not/have) a computer at home when I was a child.", "answers": [["didn't use to have", "did not use to have"]], "why": "négatif : didn't use to + infinitif"}, {"id": "U2-L2-09", "type": "choice", "prompt": "I ___ live in Essex, but now I live in Arlon. (used to / am used to)", "answers": [["used to"]], "why": "\"am used to\" signifie \"être habitué à\" : autre sens"}, {"id": "U2-L2-10", "type": "gap", "prompt": "People ___ (go) to arcades to play games before smartphones.", "answers": [["used to go"]], "why": "habitude passée"}], "stories": []}, {"n": 3, "title": "PAST SIMPLE : VERBES RÉGULIERS", "theory": ["Affirmatif : infinitif + -ed (une seule forme pour toutes les personnes).", "  play -> played ; like -> liked (on ajoute seulement -d)", "  study -> studied (consonne + y -> -ied) ; stop -> stopped (on double la consonne finale)", "Mots-clés : yesterday, last week, two years ago, in 2020, when..."], "items": [{"id": "U2-L3-01", "type": "gap", "prompt": "We ___ (play) a video game all evening.", "answers": [["played"]], "why": "play + -ed"}, {"id": "U2-L3-02", "type": "gap", "prompt": "She ___ (study) hard for her exam yesterday.", "answers": [["studied"]], "why": "consonne + y -> -ied"}, {"id": "U2-L3-03", "type": "gap", "prompt": "The team ___ (stop) training because of the rain.", "answers": [["stopped"]], "why": "on double le p"}, {"id": "U2-L3-04", "type": "gap", "prompt": "I ___ (like) the new game very much.", "answers": [["liked"]], "why": "verbe en -e : on ajoute -d"}, {"id": "U2-L3-05", "type": "gap", "prompt": "He ___ (try) to jump over the fence.", "answers": [["tried"]], "why": "consonne + y -> -ied"}, {"id": "U2-L3-06", "type": "gap", "prompt": "They ___ (watch) the final on TV last night.", "answers": [["watched"]], "why": "watch + -ed"}, {"id": "U2-L3-07", "type": "gap", "prompt": "My brother ___ (decide) to take up swimming.", "answers": [["decided"]], "why": "decide + -d"}, {"id": "U2-L3-08", "type": "gap", "prompt": "The referee ___ (shout) at the players.", "answers": [["shouted"]], "why": "shout + -ed"}, {"id": "U2-L3-09", "type": "gap", "prompt": "She ___ (start) skydiving two years ago.", "answers": [["started"]], "why": "start + -ed"}, {"id": "U2-L3-10", "type": "gap", "prompt": "We ___ (plan) our trip last week.", "answers": [["planned"]], "why": "on double le n"}], "stories": []}, {"n": 4, "title": "PAST SIMPLE : VERBES IRRÉGULIERS", "theory": ["Les verbes irréguliers n'ont pas de -ed : il faut connaître la forme du prétérit par cœur", "(voir la liste des verbes irréguliers du cours).", "  go -> went ; buy -> bought ; break -> broke ; see -> saw ; win -> won ; lose -> lost ;", "  take -> took ; hit -> hit ; spend -> spent ; run -> ran ; get -> got ; fall -> fell."], "items": [{"id": "U2-L4-01", "type": "gap", "prompt": "I ___ (go) to the sports centre yesterday.", "answers": [["went"]], "why": "go -> went"}, {"id": "U2-L4-02", "type": "gap", "prompt": "She ___ (buy) a new tennis racket.", "answers": [["bought"]], "why": "buy -> bought"}, {"id": "U2-L4-03", "type": "gap", "prompt": "He ___ (break) his arm last month.", "answers": [["broke"]], "why": "break -> broke"}, {"id": "U2-L4-04", "type": "gap", "prompt": "We ___ (see) a great match on Sunday.", "answers": [["saw"]], "why": "see -> saw"}, {"id": "U2-L4-05", "type": "gap", "prompt": "They ___ (win) the tournament.", "answers": [["won"]], "why": "win -> won"}, {"id": "U2-L4-06", "type": "gap", "prompt": "I ___ (lose) my phone at the stadium.", "answers": [["lost"]], "why": "lose -> lost"}, {"id": "U2-L4-07", "type": "gap", "prompt": "He ___ (take) a photo of the trophy.", "answers": [["took"]], "why": "take -> took"}, {"id": "U2-L4-08", "type": "gap", "prompt": "The player ___ (hit) the ball very hard.", "answers": [["hit"]], "why": "hit -> hit (ne change pas)"}, {"id": "U2-L4-09", "type": "gap", "prompt": "She ___ (spend) all her money on games.", "answers": [["spent"]], "why": "spend -> spent"}, {"id": "U2-L4-10", "type": "gap", "prompt": "Our team ___ (run) ten kilometres on Saturday.", "answers": [["ran"]], "why": "run -> ran"}], "stories": []}, {"n": 5, "title": "PAST SIMPLE : NÉGATIF ET QUESTIONS", "theory": ["Négatif : did not (didn't) + infinitif. He didn't go. (PAS \"didn't went\")", "Question : Did + sujet + infinitif. Did you watch the game ? Where did he buy his console ?", "Réponses courtes : Yes, she did. / No, they didn't.", "Question sur le SUJET : pas d'auxiliaire : Who won the match ?"], "items": [{"id": "U2-L5-01", "type": "gap", "prompt": "I ___ (not/play) games yesterday.", "answers": [["didn't play", "did not play"]], "why": "didn't + infinitif"}, {"id": "U2-L5-02", "type": "gap", "prompt": "He ___ (not/go) to school last Monday.", "answers": [["didn't go", "did not go"]], "why": "après didn't : infinitif (go, pas went)"}, {"id": "U2-L5-03", "type": "gap", "prompt": "We ___ (not/see) the match.", "answers": [["didn't see", "did not see"]], "why": "didn't + infinitif"}, {"id": "U2-L5-04", "type": "gap", "prompt": "She ___ (not/win) the race.", "answers": [["didn't win", "did not win"]], "why": "didn't + infinitif"}, {"id": "U2-L5-05", "type": "write", "prompt": "Écris la question : you / watch / the game / last night", "answers": [["Did you watch the game last night?"]], "why": "Did + sujet + infinitif"}, {"id": "U2-L5-06", "type": "write", "prompt": "Écris la question : Where / he / buy / his console", "answers": [["Where did he buy his console?"]], "why": "mot interrogatif + did + sujet + infinitif"}, {"id": "U2-L5-07", "type": "write", "prompt": "Écris la question : What / they / do / at the weekend", "answers": [["What did they do at the weekend?"]], "why": "What did + sujet + infinitif"}, {"id": "U2-L5-08", "type": "gap", "prompt": "Did she win? No, she ___.", "answers": [["didn't", "did not"]], "why": "réponse courte négative"}, {"id": "U2-L5-09", "type": "gap", "prompt": "Did they play online? Yes, they ___.", "answers": [["did"]], "why": "réponse courte affirmative"}, {"id": "U2-L5-10", "type": "choice", "prompt": "Did he ___ to the gym? (went / go)", "answers": [["go"]], "why": "après did : infinitif"}, {"id": "U2-L5-11", "type": "gap", "prompt": "Who ___ (win) the match yesterday?", "answers": [["won"]], "why": "question sur le sujet : pas de did, verbe au passé"}], "stories": []}, {"n": 6, "title": "PAST CONTINUOUS", "theory": ["was / were + verbe-ing : une action EN COURS à un moment précis du passé.", "  What were you doing at 8.30 last night ? I was reading.", "Négatif : wasn't / weren't + verbe-ing. Question : Was he sleeping ? Were they training ?", "Orthographe : comme le present continuous (lie -> lying, run -> running, practise -> practising)."], "items": [{"id": "U2-L6-01", "type": "gap", "prompt": "At 8 o'clock last night, I ___ (play) a game.", "answers": [["was playing"]], "why": "I + was + verbe-ing"}, {"id": "U2-L6-02", "type": "gap", "prompt": "They ___ (train) at 7 yesterday morning.", "answers": [["were training"]], "why": "they + were + verbe-ing"}, {"id": "U2-L6-03", "type": "gap", "prompt": "She ___ (not/watch) TV. She was reading.", "answers": [["wasn't watching", "was not watching"]], "why": "négatif : wasn't + verbe-ing"}, {"id": "U2-L6-04", "type": "write", "prompt": "Écris la question : What / you / do / at 9 p.m. last night", "answers": [["What were you doing at 9 p.m. last night?"]], "why": "What + were + you + doing"}, {"id": "U2-L6-05", "type": "gap", "prompt": "We ___ (not/practise) at 5 o'clock.", "answers": [["weren't practising", "were not practising", "weren't practicing", "were not practicing"]], "why": "négatif : weren't + verbe-ing"}, {"id": "U2-L6-06", "type": "write", "prompt": "Écris la question : he / sleep / at midnight", "answers": [["Was he sleeping at midnight?"]], "why": "Was + he + verbe-ing"}, {"id": "U2-L6-07", "type": "gap", "prompt": "All the fans ___ (cheer) loudly at the end of the match.", "answers": [["were cheering"]], "why": "the fans = they : were + cheering"}, {"id": "U2-L6-08", "type": "gap", "prompt": "It ___ (rain) all afternoon, so we stayed at home.", "answers": [["was raining"]], "why": "it + was + raining"}, {"id": "U2-L6-09", "type": "gap", "prompt": "I ___ (lie) on the sofa all evening.", "answers": [["was lying"]], "why": "lie -> lying"}, {"id": "U2-L6-10", "type": "gap", "prompt": "The players ___ (run) around the pitch.", "answers": [["were running"]], "why": "run -> running (on double le n)"}], "stories": []}, {"n": 7, "title": "PAST SIMPLE OU PAST CONTINUOUS ? (when / while)", "theory": ["Past continuous = l'action LONGUE, en cours (le décor).", "Past simple = l'action COURTE qui l'interrompt, ou une action terminée.", "  I was walking down the street when I met Sally.", "  I broke my leg while I was playing football.", "while + past continuous ; when + past simple (souvent).", "Deux actions qui se suivent -> deux past simples : He opened the door and went out."], "items": [{"id": "U2-L7-01", "type": "gap2", "prompt": "I ___ (walk) down the street when I ___ (meet) Sally.", "answers": [["was walking"], ["met"]], "why": "action longue -> continuous ; action courte -> simple"}, {"id": "U2-L7-02", "type": "gap2", "prompt": "While he ___ (play) football, he ___ (break) his leg.", "answers": [["was playing"], ["broke"]], "why": "while + continuous ; action courte -> simple"}, {"id": "U2-L7-03", "type": "gap2", "prompt": "The phone ___ (ring) while we ___ (have) dinner.", "answers": [["rang"], ["were having"]], "why": "action courte -> simple ; while + continuous"}, {"id": "U2-L7-04", "type": "gap2", "prompt": "When the match ___ (start), it ___ (rain).", "answers": [["started"], ["was raining"]], "why": "when + simple ; le décor -> continuous"}, {"id": "U2-L7-05", "type": "gap2", "prompt": "She ___ (read) a book when the lights ___ (go) out.", "answers": [["was reading"], ["went"]], "why": "action longue ; action courte"}, {"id": "U2-L7-06", "type": "gap2", "prompt": "While Mike ___ (skydive), another jumper ___ (hit) his parachute.", "answers": [["was skydiving"], ["hit"]], "why": "while + continuous ; action courte -> simple"}, {"id": "U2-L7-07", "type": "gap2", "prompt": "I ___ (talk) to my friend when the teacher ___ (come) in.", "answers": [["was talking"], ["came"]], "why": "action longue ; action courte"}, {"id": "U2-L7-08", "type": "gap2", "prompt": "He ___ (open) the door and ___ (go) out.", "answers": [["opened"], ["went"]], "why": "deux actions qui se suivent -> deux past simples"}, {"id": "U2-L7-09", "type": "gap2", "prompt": "I ___ (break) my leg while I ___ (ski). Choisis : broke / was breaking ; skied / was skiing", "answers": [["broke"], ["was skiing"]], "why": "action courte -> simple ; while + continuous"}, {"id": "U2-L7-10", "type": "gap2", "prompt": "They ___ (not/watch) the game: they ___ (play) cards.", "answers": [["weren't watching", "were not watching"], ["were playing"]], "why": "deux actions en cours -> past continuous"}, {"id": "U2-L7-11", "type": "gap2", "prompt": "When I ___ (see) the accident, I ___ (call) the police.", "answers": [["saw"], ["called"]], "why": "deux actions qui se suivent -> deux past simples"}], "stories": []}, {"n": 8, "title": "HISTOIRES MIXTES (used to / past simple / past continuous)", "theory": ["Dans un récit : used to = ce qu'on faisait avant ; past simple = les événements ;", "past continuous = ce qui se passait en même temps (le décor)."], "items": [], "stories": [{"id": "A", "title": "Chloe's big match", "text": "Last Saturday, Chloe (1: be) ___ nervous before her first gaming tournament. She (2: not/sleep) ___ well the night before because she (3: think) ___ about the game. When she (4: arrive) ___ at the arena, hundreds of fans (5: wait) ___ outside. Chloe (6: play, used to) ___ alone in her bedroom, but now she plays on a big stage. While the teams (7: set up) ___ their computers, a technician (8: tell) ___ her that her headset was broken. She (9: not/panic) ___ and she (10: grab) ___ her spare one.", "answers": [{"a": ["was"], "w": "to be au passé, sujet she"}, {"a": ["didn't sleep", "did not sleep"], "w": "négatif du past simple"}, {"a": ["was thinking"], "w": "action en cours (le décor) -> past continuous"}, {"a": ["arrived"], "w": "action courte -> past simple"}, {"a": ["were waiting"], "w": "action en cours -> past continuous"}, {"a": ["used to play"], "w": "habitude passée"}, {"a": ["were setting up"], "w": "while + past continuous"}, {"a": ["told"], "w": "action courte (irrégulier : tell -> told)"}, {"a": ["didn't panic", "did not panic"], "w": "négatif du past simple"}, {"a": ["grabbed"], "w": "past simple (on double le b)"}]}, {"id": "B", "title": "Tom's first jump", "text": "Last summer, Tom (1: decide) ___ to try skydiving. He (2: be) ___ very nervous. While the plane (3: climb) ___ to 4,000 metres, the instructor (4: explain) ___ the safety rules. Tom (5: not/listen) ___ because he (6: look) ___ at the clouds. Suddenly the door (7: open) ___ and he (8: jump) ___. Before that day, he (9: be, used to) ___ afraid of heights, but afterwards he (10: want) ___ to jump again!", "answers": [{"a": ["decided"], "w": "past simple (decide + -d)"}, {"a": ["was"], "w": "to be au passé"}, {"a": ["was climbing"], "w": "while + past continuous"}, {"a": ["explained"], "w": "action terminée / courte -> past simple"}, {"a": ["wasn't listening", "was not listening"], "w": "action en cours -> past continuous négatif"}, {"a": ["was looking"], "w": "action en cours -> past continuous"}, {"a": ["opened"], "w": "action courte -> past simple"}, {"a": ["jumped"], "w": "past simple"}, {"a": ["used to be"], "w": "état passé"}, {"a": ["wanted"], "w": "past simple (want est un verbe d'état : pas de continuous)"}]}]}]};
+const KEY="4LM1_U2_progress";
+const PASS=0.75;
+const FREE=/[?&]free\b/.test(location.search);
+let store={levels:{},boss:0};
+try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);if(o&&typeof o==="object")store=Object.assign(store,o);}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+
+const app=document.getElementById("app");
+function h(tag,props){
+  const e=document.createElement(tag);
+  for(const k in (props||{})){
+    const v=props[k];
+    if(v==null||v===false)continue;
+    if(k==="class")e.className=v;
+    else if(k.indexOf("on")===0)e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k,v);
+  }
+  const kids=Array.prototype.slice.call(arguments,2).flat(Infinity);
+  for(const c of kids){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}
+  return e;
+}
+function show(){app.replaceChildren.apply(app,Array.prototype.slice.call(arguments));window.scrollTo(0,0);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function sample(a,n){return shuffle(a).slice(0,n);}
+function uniq(a){return Array.from(new Set(a));}
+
+/* ---------- normalisation ---------- */
+function norm(s){
+  s=String(s).toLowerCase().replace(/[’‘`´]/g,"'");
+  s=s.replace(/won't/g,"will not").replace(/can't/g,"cannot").replace(/n't\b/g," not")
+     .replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'ll\b/g," will")
+     .replace(/'s\b/g," is").replace(/'ve\b/g," have").replace(/'d\b/g," would");
+  return s.replace(/[^a-z0-9]+/g," ").trim();
+}
+function keyA(s){return norm(s).replace(/^(a|an|the) /,"").replace(/ /g,"");}
+function okBlank(val,variants){const k=keyA(val);if(!k)return false;return variants.some(v=>keyA(v)===k);}
+
+/* ---------- moteur de quiz ---------- */
+function runQuiz(cfg){
+  const qs=cfg.questions;
+  let i=0,got=0,max=0;const wrong=[];
+  function nbBlanks(q){return q.kind==="choice"?1:q.answers.length;}
+  function next(){if(i>=qs.length)return finish();renderQ(qs[i]);}
+  function shell(q,body,validate){
+    const pct=Math.round(100*i/qs.length);
+    const fb=h("div");
+    const nextBtn=h("button",{onclick:()=>{i++;next();}},i+1>=qs.length?"Voir le résultat":"Suivant →");
+    nextBtn.style.display="none";
+    const check=h("button",{onclick:()=>validate(fb,check,nextBtn)},"Valider");
+    const card=h("div",{class:"card"},
+      h("div",{class:"bar"},h("i",{style:"width:"+pct+"%"})),
+      h("div",{class:"mut"},cfg.title+" – question "+(i+1)+" / "+qs.length),
+      q.label?h("div",{class:"lab"},q.label):null,
+      body,
+      q.kind==="choice"?null:h("div",{class:"row"},check),
+      fb,
+      h("div",{class:"row"},nextBtn));
+    return card;
+  }
+  function conclude(fb,nextBtn,right,total,expected,why,q){
+    got+=right;max+=total;
+    const all=right===total;
+    fb.className="fb "+(all?"ok":"ko");
+    fb.replaceChildren(h("strong",null,all?"✓ Correct !":"✗ Pas tout à fait."),
+      all?null:h("div",null,"Réponse attendue : "+expected),
+      why?h("div",{class:"mut"},why):null);
+    if(!all)wrong.push({p:q.shown||q.prompt||q.title,e:expected});
+    nextBtn.style.display="";nextBtn.focus();
+  }
+  function renderQ(q){
+    if(q.kind==="choice"){
+      const opts=h("div");
+      let done=false;
+      const nextBtn2=h("button",{onclick:()=>{i++;next();}},i+1>=qs.length?"Voir le résultat":"Suivant →");
+      nextBtn2.style.display="none";
+      const fb=h("div");
+      q.options.forEach(o=>{
+        const b=h("button",{class:"opt",onclick:()=>{
+          if(done)return;done=true;
+          Array.prototype.forEach.call(opts.children,x=>{x.disabled=true;});
+          const right=(o===q.answer);
+          b.classList.add(right?"ok":"ko");
+          if(!right)Array.prototype.forEach.call(opts.children,x=>{if(x.textContent===q.answer)x.classList.add("ok");});
+          conclude(fb,nextBtn2,right?1:0,1,q.answer,q.why,q);
+        }},o);
+        opts.append(b);
+      });
+      const pct=Math.round(100*i/qs.length);
+      show(h("div",{class:"card"},
+        h("div",{class:"bar"},h("i",{style:"width:"+pct+"%"})),
+        h("div",{class:"mut"},cfg.title+" – question "+(i+1)+" / "+qs.length),
+        q.label?h("div",{class:"lab"},q.label):null,
+        h("div",{class:"q"},q.prompt),opts,fb,h("div",{class:"row"},nextBtn2)),backRow());
+      return;
+    }
+    const inputs=[];
+    function mk(){const t=h("input",{type:"text",autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false"});inputs.push(t);return t;}
+    let body;
+    if(q.kind==="story"){
+      const parts=q.text.split(/\((\d+: [^)]*)\) ___/);
+      const kids=[];
+      for(let k=0;k<parts.length;k++){
+        if(k%2===0)kids.push(parts[k]);
+        else{kids.push(h("span",{class:"badge"},"("+parts[k]+")"));kids.push(mk());}
+      }
+      body=h("div",null,h("h3",null,q.title),h("div",{class:"story"},kids));
+    }else{
+      const parts=q.prompt.split("___");
+      if(parts.length>1){
+        const kids=[];
+        parts.forEach((p,k)=>{kids.push(p);if(k<parts.length-1)kids.push(mk());});
+        body=h("div",null,h("div",{class:"q"},kids),q.hint?h("div",{class:"hint"},q.hint):null);
+      }else{
+        const t=mk();t.className="wide";
+        body=h("div",null,h("div",{class:"q"},q.prompt),q.hint?h("div",{class:"hint"},q.hint):null,t);
+      }
+    }
+    const card=shell(q,body,(fb,check,nextBtn)=>{
+      let right=0;
+      inputs.forEach((inp,k)=>{
+        const r=okBlank(inp.value,q.answers[k]);
+        inp.classList.remove("ok","ko");inp.classList.add(r?"ok":"ko");inp.disabled=true;
+        if(r)right++;
+      });
+      check.disabled=true;
+      const expected=q.answers.map(a=>a[0]).join("  ;  ");
+      let why=q.why;
+      if(q.kind==="story"){why=q.whys.map((w,k)=>(k+1)+". "+w).join("\n");}
+      conclude(fb,nextBtn,right,q.answers.length,expected,why,q);
+    });
+    inputs.forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key==="Enter"){const b=card.querySelector("button");if(b&&!b.disabled&&b.textContent==="Valider")b.click();}}));
+    show(card,backRow());
+    if(inputs[0])inputs[0].focus();
+  }
+  function backRow(){return h("div",{class:"row"},h("button",{class:"sec",onclick:()=>{if(confirm("Quitter cet exercice ?"))cfg.back();}},"← Quitter"));}
+  function finish(){
+    const pct=max?got/max:0;
+    const passed=cfg.pass?pct>=cfg.pass:null;
+    if(cfg.onFinish)cfg.onFinish(pct);
+    const btns=[h("button",{onclick:()=>cfg.again()},"Recommencer")];
+    if(passed&&cfg.nextBtn)btns.push(cfg.nextBtn);
+    btns.push(h("button",{class:"sec",onclick:()=>cfg.back()},"← Retour"));
+    show(h("div",{class:"card"},
+      h("h2",null,"Résultat – "+cfg.title),
+      h("div",{class:"score"},got+" / "+max+"  ("+Math.round(pct*100)+" %)"),
+      passed===null?null:h("p",{class:passed?"pass":"fail"},passed?"Bravo ! Niveau validé (75 % atteint).":"Il faut 75 % pour valider. Relis le rappel et réessaie !"),
+      wrong.length?h("div",null,h("h3",null,"À revoir"),h("ul",{class:"err"},wrong.map(w=>h("li",null,w.p+"  →  ",h("strong",null,w.e))))):h("p",null,"Aucune erreur, parfait !"),
+      h("div",{class:"row"},btns)));
+  }
+  next();
+}
+
+/* ---------- VOCABULAIRE ---------- */
+const ALT={tennis:["net"]};
+function enVariants(en){
+  const out=new Set();
+  en.split(" / ").forEach(part=>{
+    const noP=part.replace(/\s*\([^)]*\)/g,"").trim();
+    out.add(noP);out.add(noP.replace(/^to /i,""));out.add(part.replace(/[()]/g,""));
+    const re=/\(([^)]*)\)/g;let m;
+    while((m=re.exec(part))){if(m[1].length>2&&m[1]!=="oneself")out.add(m[1]);}
+  });
+  return Array.from(out);
+}
+function qEnFr(p,pool){
+  let d=shuffle(pool.filter(f=>f!==p.fr)).slice(0,3);
+  if(d.length<3){const g=uniq(DATA.modules.flatMap(m=>m.vocab.map(v=>v[1]))).filter(f=>f!==p.fr&&d.indexOf(f)<0);d=d.concat(sample(g,3-d.length));}
+  return{kind:"choice",label:"Que veut dire ce mot ou cette expression ?",prompt:p.en,options:shuffle([p.fr].concat(d)),answer:p.fr};
+}
+function qFrEn(p){return{kind:"type",label:"Écris en anglais :",prompt:p.fr,answers:[enVariants(p.en)],shown:p.fr};}
+function buildPool(mods,kind){
+  const pairs=mods.flatMap(m=>m.vocab.map(v=>({en:v[0],fr:v[1]})));
+  const frPool=uniq(pairs.map(p=>p.fr));
+  const enfr=()=>pairs.map(p=>qEnFr(p,frPool));
+  const fren=()=>pairs.filter(p=>!/one's|someone|something|\+/.test(p.en)).map(qFrEn);
+  const gap=()=>mods.flatMap(m=>m.gaps.map(g=>({kind:"type",label:"Complète la phrase avec le bon mot.",prompt:g[0],answers:[g[1]],hint:m.bank?("Mots proposés : "+m.bank):null})));
+  const extra=()=>{
+    const out=[];
+    mods.forEach(m=>{
+      m.sorts.forEach(s=>{const cats=s.map(x=>x[0]);s.forEach(x=>x[1].forEach(it=>out.push({kind:"choice",label:"Dans quelle catégorie ?",prompt:it,options:cats,answer:x[0]})));});
+      m.table.forEach(r=>{
+        const eq=r[1].split(/,|\//).map(x=>x.trim()).concat([r[1]]);
+        if(/^baseball/.test(r[0]))eq.push("ball","glove");
+        const pl=r[2].split("/").map(x=>x.trim()).concat([r[2]]);
+        out.push({kind:"type",label:"Sports, équipement, lieu",prompt:"Sport : "+r[0]+" — équipement : ___",answers:[eq],shown:r[0]+" (équipement)"});
+        out.push({kind:"type",label:"Sports, équipement, lieu",prompt:"Sport : "+r[0]+" — lieu : ___",answers:[pl],shown:r[0]+" (lieu)"});
+      });
+      m.wf.forEach(r=>{
+        out.push({kind:"type",label:"Famille de mots",prompt:r[0]+" (nom) → adjectif : ___",answers:[[r[1]]]});
+        out.push({kind:"type",label:"Famille de mots",prompt:r[0]+" (nom) → adverbe : ___",answers:[[r[2]]]});
+      });
+      m.prep.forEach(r=>{
+        const mm=r[0].match(/\(([^()]*)\)\s*$/);
+        if(!mm)return;
+        out.push({kind:"choice",label:"Choisis la bonne préposition.",prompt:r[0].replace(/\s*\([^()]*\)\s*$/,""),options:mm[1].split(" / "),answer:r[1]});
+      });
+      const rights=m.match.map(x=>x[1]);
+      m.match.forEach(r=>{
+        const alt=ALT[r[0]]||[];
+        const d=shuffle(rights.filter(x=>x!==r[1]&&alt.indexOf(x)<0)).slice(0,3);
+        out.push({kind:"choice",label:"Quel mot forme un nom composé ?",prompt:r[0]+" + ?",options:shuffle([r[1]].concat(d)),answer:r[1]});
+      });
+      const defs=m.defs.map(x=>x[1]);
+      m.defs.forEach(r=>{
+        const d=shuffle(defs.filter(x=>x!==r[1])).slice(0,3);
+        out.push({kind:"choice",label:"Quelle est la bonne définition ?",prompt:r[0],options:shuffle([r[1]].concat(d)),answer:r[1]});
+      });
+    });
+    return out;
+  };
+  if(kind==="enfr")return enfr();
+  if(kind==="fren")return fren();
+  if(kind==="gap")return gap();
+  if(kind==="extra")return extra();
+  return enfr().concat(fren(),gap(),extra());
+}
+const ACTS=[["enfr","EN → FR (choix multiple)"],["fren","FR → EN (à écrire)"],["gap","Phrases à compléter"],["extra","Tris, tableaux, associations"],["mix","Mélange de tout"]];
+let VSEL=new Set();
+function vocabHome(){
+  const sel=VSEL;
+  const msg=h("div",{class:"mut"});
+  const count=h("select",null,h("option",{value:"10"},"10 questions"),h("option",{value:"20"},"20 questions"),h("option",{value:"30"},"30 questions"));
+  const actBtns=[];
+  function refresh(){actBtns.forEach(b=>{b.disabled=sel.size===0;});}
+  const list=h("div");
+  DATA.modules.forEach(m=>{
+    const cb=h("input",{type:"checkbox",id:"m_"+m.id});
+    if(sel.has(m.id))cb.checked=true;
+    cb.addEventListener("change",()=>{if(cb.checked)sel.add(m.id);else sel.delete(m.id);refresh();});
+    list.append(h("label",{class:"mod",for:"m_"+m.id},cb,h("div",null,h("strong",null,m.id+" – "+m.title),h("div",{class:"mut"},m.vocab.length+" mots"+(m.gaps.length?" · "+m.gaps.length+" phrases":"")),
+      m.rule.length?h("details",null,h("summary",null,"Rappel"),h("div",{class:"theory"},m.rule.join("\n"))):null)));
+  });
+  function all(v){DATA.modules.forEach(m=>{const c=document.getElementById("m_"+m.id);c.checked=v;if(v)sel.add(m.id);else sel.delete(m.id);});refresh();}
+  const row=h("div",{class:"row"});
+  ACTS.forEach(a=>{
+    const b=h("button",{onclick:()=>{
+      const mods=DATA.modules.filter(m=>sel.has(m.id));
+      const pool=buildPool(mods,a[0]);
+      if(!pool.length){msg.textContent="Pas d'exercice de ce type pour les modules choisis. Essaie un autre type.";return;}
+      const n=Math.min(parseInt(count.value,10)*(a[0]==="mix"?1:1),pool.length);
+      const go=()=>runQuiz({title:a[1],questions:sample(buildPool(mods,a[0]),n),pass:null,back:vocabHome,again:go});
+      go();
+    }},a[1]);
+    b.disabled=sel.size===0;actBtns.push(b);row.append(b);
+  });
+  show(h("div",{class:"card"},h("h2",null,"Vocabulaire"),h("p",null,"1. Coche les modules à réviser. 2. Choisis un type d'exercice."),
+    h("div",{class:"row"},h("button",{class:"sec",onclick:()=>all(true)},"Tout cocher"),h("button",{class:"sec",onclick:()=>all(false)},"Tout décocher"),count),list),
+    h("div",{class:"card"},row,msg),
+    h("div",{class:"row"},h("button",{class:"sec",onclick:home},"← Accueil")));
+}
+
+/* ---------- CONJUGAISON ---------- */
+function itemToQ(it){
+  if(it.type==="choice"){
+    const mm=it.prompt.match(/\(([^()]*\/[^()]*)\)\s*$/);
+    const opts=mm?mm[1].split(" / "):[];
+    return{kind:"choice",label:"Choisis la bonne forme.",prompt:it.prompt.replace(/\s*\([^()]*\/[^()]*\)\s*$/,""),options:shuffle(opts),answer:it.answers[0][0],why:it.why};
+  }
+  return{kind:"type",label:it.type==="write"?"Écris la phrase complète.":"Complète avec la bonne forme du verbe.",prompt:it.prompt,answers:it.answers,why:it.why,shown:it.prompt};
+}
+function storyToQ(s){return{kind:"story",label:"Complète l'histoire avec la bonne forme (past simple, past continuous ou used to).",title:s.title,text:s.text,answers:s.answers.map(a=>a.a),whys:s.answers.map(a=>a.w),shown:"Histoire : "+s.title};}
+function bestOf(n){return store.levels[n]||0;}
+function isBonus(l){return /BONUS/.test(l.title);}
+function unlocked(l){
+  if(FREE||l.n===1)return true;
+  const prev=DATA.levels.find(x=>x.n===l.n-1);
+  return !prev||bestOf(prev.n)>=PASS;
+}
+function bossUnlocked(){return FREE||DATA.levels.filter(l=>!isBonus(l)).every(l=>bestOf(l.n)>=PASS);}
+function conjHome(){
+  const cards=DATA.levels.map(l=>{
+    const lock=!unlocked(l);
+    const b=bestOf(l.n);
+    return h("button",{class:"lvl"+(b>=PASS?" done":""),disabled:lock?"disabled":null,onclick:()=>levelIntro(l)},
+      h("span",null,(lock?"🔒 ":(b>=PASS?"✅ ":""))+"Niveau "+l.n+" – "+l.title),
+      h("span",{class:"mut"},b?Math.round(b*100)+" %":""));
+  });
+  const bu=bossUnlocked();
+  const boss=h("button",{class:"lvl"+(store.boss>=PASS?" done":""),disabled:bu?null:"disabled",onclick:bossRun},
+    h("span",null,(bu?(store.boss>=PASS?"🏆 ":"⚔️ "):"🔒 ")+"Boss final"),h("span",{class:"mut"},store.boss?Math.round(store.boss*100)+" %":""));
+  show(h("div",{class:"card"},h("h2",null,"Conjugaison"),h("p",null,"Fais les niveaux dans l'ordre. Il faut 75 % pour débloquer le suivant."),cards,boss),
+    h("div",{class:"row"},h("button",{class:"sec",onclick:home},"← Accueil")));
+}
+function levelQuestions(l){
+  const qs=l.items.map(itemToQ);
+  const st=(l.stories||[]);
+  if(st.length)return[storyToQ(sample(st,1)[0])].concat(qs);
+  return qs;
+}
+function levelIntro(l){
+  show(h("div",{class:"card"},h("h2",null,"Niveau "+l.n+" – "+l.title),h("h3",null,"Rappel"),h("div",{class:"theory"},l.theory.join("\n")),
+    h("div",{class:"row"},h("button",{onclick:()=>levelRun(l)},"Commencer"))),
+    h("div",{class:"row"},h("button",{class:"sec",onclick:conjHome},"← Niveaux")));
+}
+function levelRun(l){
+  const idx=DATA.levels.indexOf(l);
+  const nl=DATA.levels[idx+1];
+  const go=()=>runQuiz({title:"Niveau "+l.n,questions:shuffle(levelQuestions(l)),pass:PASS,
+    onFinish:p=>{if(p>(store.levels[l.n]||0)){store.levels[l.n]=p;save();}},
+    again:go,back:conjHome,
+    nextBtn:nl?h("button",{onclick:()=>levelIntro(nl)},"Niveau suivant →"):null});
+  go();
+}
+function bossRun(){
+  const byLevel=DATA.levels.filter(l=>l.items.length);
+  const chosen=[];
+  byLevel.forEach(l=>sample(l.items,2).forEach(it=>chosen.push(it)));
+  const rest=DATA.levels.flatMap(l=>l.items).filter(it=>chosen.indexOf(it)<0);
+  sample(rest,Math.max(0,20-chosen.length)).forEach(it=>chosen.push(it));
+  const stories=DATA.levels.flatMap(l=>l.stories||[]);
+  const go=()=>{
+    let qs=shuffle(chosen).map(itemToQ);
+    if(stories.length)qs=qs.concat([storyToQ(sample(stories,1)[0])]);
+    runQuiz({title:"Boss final",questions:qs,pass:PASS,
+      onFinish:p=>{if(p>(store.boss||0)){store.boss=p;save();}},again:bossRun,back:conjHome});
+  };
+  go();
+}
+
+/* ---------- ACCUEIL ---------- */
+function home(){
+  show(h("div",{class:"card"},h("h2",null,"Bienvenue !"),h("p",null,"Révise le vocabulaire et la conjugaison de l'unité."),
+    h("div",{class:"row"},h("button",{class:"big",onclick:vocabHome},"📚 Vocabulaire"),h("button",{class:"big",onclick:conjHome},"✍️ Conjugaison"))));
+}
+home();
+</script>
+</body>
+</html>
